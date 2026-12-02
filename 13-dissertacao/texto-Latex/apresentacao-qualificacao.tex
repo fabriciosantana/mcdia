@@ -9,32 +9,58 @@
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,shapes.geometric}
 \usepackage{graphicx}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\emergencystretch=2em
 
-\definecolor{navy}{HTML}{12304A}
-\definecolor{teal}{HTML}{087E8B}
-\definecolor{pale}{HTML}{EAF2F5}
-\definecolor{gold}{HTML}{D99A28}
-\definecolor{ink}{HTML}{243746}
-\setbeamercolor{normal text}{fg=ink,bg=white}
-\setbeamercolor{structure}{fg=teal}
-\setbeamercolor{frametitle}{fg=navy,bg=white}
-\setbeamercolor{title}{fg=white}
-\setbeamercolor{subtitle}{fg=white!82}
-\setbeamercolor{block title}{fg=white,bg=navy}
-\setbeamercolor{block body}{fg=ink,bg=pale}
-\setbeamercolor{alerted text}{fg=teal}
+\definecolor{idpblue}{HTML}{114971}
+\definecolor{idppurple}{HTML}{9C7BD4}
+\definecolor{idptext}{HTML}{7F7F7F}
+\definecolor{idpwhite}{HTML}{F2F2F2}
+\definecolor{idplightgray}{HTML}{D9D9D9}
+\definecolor{idpsoft}{HTML}{FAFAFA}
+\setbeamercolor{normal text}{fg=idptext,bg=white}
+\setbeamercolor{structure}{fg=idpblue}
+\setbeamercolor{frametitle}{fg=idpwhite,bg=idpblue}
+\setbeamercolor{title}{fg=idpblue}
+\setbeamercolor{block title}{fg=idpwhite,bg=idpblue}
+\setbeamercolor{block body}{fg=idptext,bg=idpsoft}
+\setbeamercolor{alerted text}{fg=idpblue}
+\setbeamercolor{block title alerted}{fg=idpwhite,bg=idppurple}
+\setbeamercolor{block body alerted}{fg=idptext,bg=idpsoft}
 \setbeamertemplate{navigation symbols}{}
-\setbeamertemplate{itemize item}{\color{teal}\small$\blacktriangleright$}
+\setbeamertemplate{itemize item}{\color{idptext}\small$\blacktriangleright$}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamersize{text margin left=1.875cm,text margin right=1.2cm}
+\setbeamertemplate{background}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[idpblue] (current page.north west) rectangle ([xshift=.9125\paperwidth,yshift=-.14\paperheight]current page.north west);
+    \fill[idppurple] ([xshift=.1557\paperwidth,yshift=-.127\paperheight]current page.north west) rectangle ([xshift=.8443\paperwidth,yshift=-.155\paperheight]current page.north west);
+    \fill[idplightgray] (current page.south west) rectangle ([xshift=.0625\paperwidth,yshift=.102\paperheight]current page.south west);
+    \fill[idpblue] (current page.south west) rectangle ([yshift=.40cm]current page.south east);
+    \node[anchor=south west,inner sep=0pt] at ([xshift=.29cm,yshift=.84cm]current page.south west) {\includegraphics[width=1.05cm]{figuras/idp-logo.png}};
+  \end{tikzpicture}%
+}
 \setbeamertemplate{footline}{%
   \leavevmode\hbox{%
-  \begin{beamercolorbox}[wd=.78\paperwidth,ht=2.7ex,dp=1.1ex,leftskip=1em]{author in head/foot}%
-    \color{navy}\scriptsize Qualificação de mestrado
+  \begin{beamercolorbox}[wd=.28\paperwidth,ht=1.35ex,dp=.55ex,leftskip=1.1cm]{author in head/foot}%
+    \color{idpwhite}\fontsize{5.4}{6}\selectfont Mestrado em Administração Pública
   \end{beamercolorbox}%
-  \begin{beamercolorbox}[wd=.22\paperwidth,ht=2.7ex,dp=1.1ex,rightskip=1em plus1fil]{date in head/foot}%
-    \color{navy}\scriptsize \insertframenumber\,/\,\inserttotalframenumber
+  \begin{beamercolorbox}[wd=.35\paperwidth,ht=1.35ex,dp=.55ex,center]{title in head/foot}%
+    \color{idpwhite}\fontsize{5.4}{6}\selectfont Técnicas de avaliação de sistemas RAG
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.15\paperwidth,ht=1.35ex,dp=.55ex,center]{date in head/foot}%
+    \color{idpwhite}\fontsize{5.4}{6}\selectfont 02 dez. 2026
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.22\paperwidth,ht=1.35ex,dp=.55ex,rightskip=.7cm plus1fil]{author in head/foot}%
+    \color{idpwhite}\fontsize{5.4}{6}\selectfont Fabricio Santana \insertframenumber/\inserttotalframenumber
   \end{beamercolorbox}}%
 }
-\setbeamertemplate{frametitle}{\vspace{.45em}\insertframetitle\par\vspace{-.35em}\color{teal}\rule{\linewidth}{.7pt}}
+\setbeamertemplate{frametitle}{%
+  \vspace{.13cm}%
+  \hspace{-.45cm}\parbox[t][.62cm][c]{.78\paperwidth}{\color{idpwhite}\fontsize{14}{16}\selectfont\bfseries\insertframetitle}%
+  \vspace{.18cm}%
+}
 \setlength{\leftmargini}{1.2em}
 
 \title{Técnicas de avaliação de sistemas RAG}
@@ -49,27 +75,20 @@
 \begin{document}
 
 % 0:30 — abertura
-{\setbeamertemplate{footline}{}
+{\setbeamertemplate{footline}{}\setbeamertemplate{background}{}
 \begin{frame}[plain]
   \begin{tikzpicture}[remember picture,overlay]
-    \fill[navy] (current page.south west) rectangle (current page.north east);
-    \fill[teal] (current page.south west) rectangle ([yshift=.22cm]current page.south east);
+    \fill[white] (current page.south west) rectangle (current page.north east);
+    \fill[idpblue] ([xshift=.6\paperwidth]current page.south west) rectangle (current page.north east);
   \end{tikzpicture}
-  \vspace{.2cm}
-  \begin{columns}[T,onlytextwidth]
-    \column{.77\textwidth}
-      {\usebeamerfont{title}\color{white}\LARGE\bfseries\inserttitle\par}
-      \vspace{.25cm}
-      {\color{white!88}\large Aplicação empírica a discursos parlamentares do Senado Federal\par}
-    \column{.2\textwidth}\raggedleft
-      \includegraphics[width=.82\linewidth]{figuras/idp-logo.png}
-  \end{columns}
-  \vfill
-  {\color{white}\large\insertauthor\par}
-  \vspace{.15cm}
-  {\color{white!86}\small\insertinstitute\par}
-  \vspace{.25cm}
-  {\color{white!75}\small\insertdate\par}
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=north,align=center,text width=8.0cm] at ([xshift=-3.2cm,yshift=-.72cm]current page.north) {\color{idpblue}\fontsize{11}{13}\selectfont\bfseries MESTRADO EM ADMINISTRAÇÃO PÚBLICA};
+    \node[anchor=north,align=center,text width=8.0cm] at ([xshift=-3.2cm,yshift=-1.75cm]current page.north) {\color{idptext}\fontsize{19}{22}\selectfont\bfseries Técnicas de avaliação\\de sistemas RAG};
+    \node[anchor=north,align=center,text width=7.8cm] at ([xshift=-3.2cm,yshift=-3.65cm]current page.north) {\color{idptext}\fontsize{11}{14}\selectfont Aplicação empírica a discursos\\parlamentares do Senado Federal};
+    \node[anchor=north west,align=left,text width=6.0cm] at ([xshift=.96cm,yshift=-5.05cm]current page.north west) {{\color{idpblue}\bfseries Pesquisa}\par\vspace{.12cm}{\color{idptext}\mdseries Avaliação da recuperação documental, da geração de respostas e da verificabilidade das fontes.}};
+    \node[anchor=north west,align=left,text width=5.1cm] at ([xshift=10.05cm,yshift=-4.35cm]current page.north west) {\color{idpwhite}\fontsize{12}{15}\selectfont Fabricio Fernandes Santana\par\vspace{.18cm}\fontsize{9}{12}\selectfont Área: Ciência de Dados e Inteligência Artificial\par Linha: Processamento de Linguagem Natural\par Orientador: Prof. Dr. Marcelo Rodrigo Machado Pita\par\vspace{.3cm}Qualificação\par 02 de dezembro de 2026};
+  \end{tikzpicture}
+  \null\vfill
 \end{frame}}
 
 % 1:15
@@ -129,10 +148,10 @@
   \begin{columns}[T,onlytextwidth]
     \column{.35\textwidth}
       \centering
-      {\color{teal}\fontsize{36}{40}\selectfont\bfseries 15.729}\par
+      {\color{idpblue}\fontsize{36}{40}\selectfont\bfseries 15.729}\par
       \small registros no corpus documental
       \vspace{.45cm}
-      {\color{navy}\fontsize{25}{29}\selectfont\bfseries 15.726}\par
+      {\color{idppurple}\fontsize{25}{29}\selectfont\bfseries 15.726}\par
       \small registros com algum conteúdo utilizável
     \column{.61\textwidth}
       \begin{tabularx}{\linewidth}{@{}Xr@{}}
@@ -156,9 +175,9 @@
 \begin{frame}{Desenho da pesquisa e artefato}
   \centering
   \begin{tikzpicture}[
-    node distance=8mm and 7mm,
-    phasebox/.style={draw=teal,fill=pale,rounded corners,align=center,text width=2.55cm,minimum height=1.25cm,font=\small},
-    arr/.style={-{Latex[length=2mm]},thick,draw=navy}]
+    node distance=7mm and 5mm,
+    phasebox/.style={draw=idpblue,fill=idpsoft,rounded corners,align=center,text width=2.35cm,minimum height=1.35cm,font=\small},
+    arr/.style={-{Latex[length=2mm]},thick,draw=idppurple}]
     \node[phasebox] (lit) {1. Revisar técnicas de avaliação};
     \node[phasebox,right=of lit] (protocol) {2. Definir o protocolo};
     \node[phasebox,right=of protocol] (case) {3. Aplicar ao corpus};
@@ -176,7 +195,6 @@
       \textbf{Enquadramento}\par
       Pesquisa aplicada e multimétodos, orientada à construção e avaliação de um artefato metodológico (Design Science Research).
   \end{columns}
-  \vspace{.3cm}\centering\scriptsize A existência do protótipo não equivale à validação do protocolo principal.
 \end{frame}
 
 % 1:30
@@ -184,8 +202,8 @@
   \centering
   \begin{tikzpicture}[
     node distance=6mm,
-    layer/.style={draw=navy,fill=pale,rounded corners,minimum width=10.8cm,minimum height=8mm,align=center,font=\small},
-    arrow/.style={-{Latex[length=1.8mm]},draw=teal,thick}]
+    layer/.style={draw=idpblue,fill=idpsoft,rounded corners,minimum width=10.8cm,minimum height=8mm,align=center,font=\small},
+    arrow/.style={-{Latex[length=1.8mm]},draw=idppurple,thick}]
     \node[layer] (q) {Perguntas curadas + respondibilidade + evidências de referência};
     \node[layer,below=of q] (retr) {Recuperação: BM25, vetorial e híbrida — Recall@k, MRR, nDCG e Hit@k};
     \node[layer,below=of retr] (gen) {Geração: rubrica de cinco dimensões aplicada às respostas};
@@ -200,10 +218,10 @@
   \begin{columns}[T,onlytextwidth]
     \column{.46\textwidth}
       \centering
-      {\color{teal}\fontsize{38}{42}\selectfont\bfseries 9,094/10}\par
+      {\color{idpblue}\fontsize{38}{42}\selectfont\bfseries 9,094/10}\par
       \small média do juiz automatizado no piloto de 32 perguntas
       \vspace{.45cm}
-      {\color{gold}\fontsize{32}{36}\selectfont\bfseries 28/32}\par
+      {\color{idppurple}\fontsize{32}{36}\selectfont\bfseries 28/32}\par
       \small itens com sinalização de alto risco de mistura de autores
     \column{.5\textwidth}
       \begin{block}{Leitura adequada}
@@ -240,7 +258,7 @@
     \item Comparar resultados por dimensão e categoria; examinar divergências e casos críticos.
   \end{enumerate}
   \vspace{.35cm}
-  \centering\color{navy}\large A prioridade metodológica é garantir comparabilidade e rastreabilidade entre pergunta, evidência, resposta e julgamento.
+  \centering\color{idpblue}\large A prioridade metodológica é garantir comparabilidade e rastreabilidade entre pergunta, evidência, resposta e julgamento.
 \end{frame}
 
 % 0:50
