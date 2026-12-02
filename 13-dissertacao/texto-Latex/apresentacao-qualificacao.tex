@@ -1,0 +1,280 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazilian]{babel}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage{graphicx}
+
+\definecolor{navy}{HTML}{12304A}
+\definecolor{teal}{HTML}{087E8B}
+\definecolor{pale}{HTML}{EAF2F5}
+\definecolor{gold}{HTML}{D99A28}
+\definecolor{ink}{HTML}{243746}
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{structure}{fg=teal}
+\setbeamercolor{frametitle}{fg=navy,bg=white}
+\setbeamercolor{title}{fg=white}
+\setbeamercolor{subtitle}{fg=white!82}
+\setbeamercolor{block title}{fg=white,bg=navy}
+\setbeamercolor{block body}{fg=ink,bg=pale}
+\setbeamercolor{alerted text}{fg=teal}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\color{teal}\small$\blacktriangleright$}
+\setbeamertemplate{footline}{%
+  \leavevmode\hbox{%
+  \begin{beamercolorbox}[wd=.78\paperwidth,ht=2.7ex,dp=1.1ex,leftskip=1em]{author in head/foot}%
+    \color{navy}\scriptsize Qualificação de mestrado
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.22\paperwidth,ht=2.7ex,dp=1.1ex,rightskip=1em plus1fil]{date in head/foot}%
+    \color{navy}\scriptsize \insertframenumber\,/\,\inserttotalframenumber
+  \end{beamercolorbox}}%
+}
+\setbeamertemplate{frametitle}{\vspace{.45em}\insertframetitle\par\vspace{-.35em}\color{teal}\rule{\linewidth}{.7pt}}
+\setlength{\leftmargini}{1.2em}
+
+\title{Técnicas de avaliação de sistemas RAG}
+\subtitle{Aplicação empírica a discursos parlamentares do Senado Federal}
+\author{Fabricio Fernandes Santana}
+\institute{Mestrado em Administração Pública\\[.25em]
+  Área: Ciência de Dados e Inteligência Artificial\\
+  Linha: Processamento de Linguagem Natural\\[.5em]
+  Orientador: Prof. Dr. Marcelo Rodrigo Machado Pita}
+\date{Qualificação \,|\, 02 de dezembro de 2026}
+
+\begin{document}
+
+% 0:30 — abertura
+{\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[navy] (current page.south west) rectangle (current page.north east);
+    \fill[teal] (current page.south west) rectangle ([yshift=.22cm]current page.south east);
+  \end{tikzpicture}
+  \vspace{.2cm}
+  \begin{columns}[T,onlytextwidth]
+    \column{.77\textwidth}
+      {\usebeamerfont{title}\color{white}\LARGE\bfseries\inserttitle\par}
+      \vspace{.25cm}
+      {\color{white!88}\large Aplicação empírica a discursos parlamentares do Senado Federal\par}
+    \column{.2\textwidth}\raggedleft
+      \includegraphics[width=.82\linewidth]{figuras/idp-logo.png}
+  \end{columns}
+  \vfill
+  {\color{white}\large\insertauthor\par}
+  \vspace{.15cm}
+  {\color{white!86}\small\insertinstitute\par}
+  \vspace{.25cm}
+  {\color{white!75}\small\insertdate\par}
+\end{frame}}
+
+% 1:15
+\begin{frame}{O problema: respostas precisam ser verificáveis}
+  \begin{columns}[T,onlytextwidth]
+    \column{.56\textwidth}
+      \large Sistemas RAG combinam busca documental e geração de linguagem.
+      \vspace{.4cm}
+      \begin{itemize}
+        \item A resposta pode soar plausível e ainda assim usar evidência inadequada.
+        \item Recuperar um trecho pertinente não garante que a resposta o represente corretamente.
+        \item A avaliação precisa acompanhar a relação entre pergunta, evidência, resposta e fonte.
+      \end{itemize}
+    \column{.39\textwidth}
+      \begin{block}{No acervo legislativo}
+        A autoria, o contexto do pronunciamento e a possibilidade de rastrear a fonte fazem parte da qualidade da resposta.
+      \end{block}
+      \vspace{.25cm}
+      {\scriptsize Referências: Lewis et al. (2020); ARES (Saad-Falcon et al., 2024); RAGAS (Es et al., 2023).}
+  \end{columns}
+\end{frame}
+
+% 1:15
+\begin{frame}{Lacuna e pergunta de pesquisa}
+  \begin{block}{Lacuna}
+    Há métricas, rubricas e avaliações automatizadas para RAG, mas é necessário articulá-las para analisar, em um caso institucional, recuperação documental, geração e verificabilidade das fontes.
+  \end{block}
+  \vspace{.3cm}
+  \begin{alertblock}{Pergunta}
+    Como técnicas de avaliação de sistemas RAG podem ser organizadas e aplicadas à análise da recuperação documental, da geração de respostas e da verificabilidade das fontes em um sistema voltado à consulta de discursos da 56\textordfeminine{} Legislatura do Senado Federal?
+  \end{alertblock}
+\end{frame}
+
+% 1:20
+\begin{frame}{Objetivo e hipóteses de trabalho}
+  \begin{block}{Objetivo geral}
+    Organizar técnicas de avaliação em um protocolo articulado e aplicá-lo ao caso empírico, com foco em recuperação, geração e verificabilidade.
+  \end{block}
+  \vspace{.15cm}
+  \begin{columns}[T,onlytextwidth]
+    \column{.32\textwidth}\begin{block}{H1}
+      Evidência pertinente é necessária, mas não suficiente, para uma resposta verificável.
+    \end{block}
+    \column{.32\textwidth}\begin{block}{H2}
+      Perguntas complexas tendem a ter desempenho inferior ao de perguntas factuais simples.
+    \end{block}
+    \column{.32\textwidth}\begin{block}{H3}
+      O juiz baseado em LLM terá concordância parcial com avaliadores humanos e não bastará sozinho.
+    \end{block}
+  \end{columns}
+  \vspace{.1cm}
+  \centering\scriptsize Hipóteses de trabalho; ainda não testadas pelo experimento principal.
+\end{frame}
+
+% 1:10
+\begin{frame}{Caso empírico: discursos da 56ª Legislatura}
+  \begin{columns}[T,onlytextwidth]
+    \column{.35\textwidth}
+      \centering
+      {\color{teal}\fontsize{36}{40}\selectfont\bfseries 15.729}\par
+      \small registros no corpus documental
+      \vspace{.45cm}
+      {\color{navy}\fontsize{25}{29}\selectfont\bfseries 15.726}\par
+      \small registros com algum conteúdo utilizável
+    \column{.61\textwidth}
+      \begin{tabularx}{\linewidth}{@{}Xr@{}}
+        \toprule
+        \textbf{Conteúdo disponível} & \textbf{Registros}\\
+        \midrule
+        Texto integral & 15.039 (95,61\%)\\
+        Resumo substituto & 687 (4,37\%)\\
+        Sem conteúdo utilizável & 3 (0,02\%)\\
+        \bottomrule
+      \end{tabularx}
+      \vspace{.4cm}
+      \begin{block}{Por que esse caso?}
+        Acervo público amplo, com variação de extensão, tema, autoria e contexto documental.
+      \end{block}
+  \end{columns}
+  \vspace{.15cm}\hfill{\scriptsize Fonte: caracterização do corpus na dissertação.}
+\end{frame}
+
+% 1:20
+\begin{frame}{Desenho da pesquisa e artefato}
+  \centering
+  \begin{tikzpicture}[
+    node distance=8mm and 7mm,
+    phasebox/.style={draw=teal,fill=pale,rounded corners,align=center,text width=2.55cm,minimum height=1.25cm,font=\small},
+    arr/.style={-{Latex[length=2mm]},thick,draw=navy}]
+    \node[phasebox] (lit) {1. Revisar técnicas de avaliação};
+    \node[phasebox,right=of lit] (protocol) {2. Definir o protocolo};
+    \node[phasebox,right=of protocol] (case) {3. Aplicar ao corpus};
+    \node[phasebox,right=of case] (analysis) {4. Analisar evidências e limites};
+    \draw[arr] (lit)--(protocol); \draw[arr] (protocol)--(case); \draw[arr] (case)--(analysis);
+  \end{tikzpicture}
+  \vspace{.4cm}
+  \centering\scriptsize Bateria: 200 perguntas em 16 categorias; piloto estratificado: 32 itens (dois por categoria).\par
+  \vspace{.2cm}
+  \begin{columns}[T,onlytextwidth]
+    \column{.48\textwidth}
+      \textbf{Sistema estudado}\par
+      Scripts Python para preparação e avaliação; Open WebUI como interface e orquestrador; ChromaDB como armazenamento vetorial.
+    \column{.48\textwidth}
+      \textbf{Enquadramento}\par
+      Pesquisa aplicada e multimétodos, orientada à construção e avaliação de um artefato metodológico (Design Science Research).
+  \end{columns}
+  \vspace{.3cm}\centering\scriptsize A existência do protótipo não equivale à validação do protocolo principal.
+\end{frame}
+
+% 1:30
+\begin{frame}{Protocolo de avaliação proposto}
+  \centering
+  \begin{tikzpicture}[
+    node distance=6mm,
+    layer/.style={draw=navy,fill=pale,rounded corners,minimum width=10.8cm,minimum height=8mm,align=center,font=\small},
+    arrow/.style={-{Latex[length=1.8mm]},draw=teal,thick}]
+    \node[layer] (q) {Perguntas curadas + respondibilidade + evidências de referência};
+    \node[layer,below=of q] (retr) {Recuperação: BM25, vetorial e híbrida — Recall@k, MRR, nDCG e Hit@k};
+    \node[layer,below=of retr] (gen) {Geração: rubrica de cinco dimensões aplicada às respostas};
+    \node[layer,below=of gen] (human) {Avaliação humana independente + julgamento automatizado};
+    \node[layer,below=of human] (err) {Concordâncias, divergências e análise qualitativa de erros};
+    \draw[arrow] (q)--(retr); \draw[arrow] (retr)--(gen); \draw[arrow] (gen)--(human); \draw[arrow] (human)--(err);
+  \end{tikzpicture}
+\end{frame}
+
+% 1:20
+\begin{frame}{O que a viabilidade já mostrou}
+  \begin{columns}[T,onlytextwidth]
+    \column{.46\textwidth}
+      \centering
+      {\color{teal}\fontsize{38}{42}\selectfont\bfseries 9,094/10}\par
+      \small média do juiz automatizado no piloto de 32 perguntas
+      \vspace{.45cm}
+      {\color{gold}\fontsize{32}{36}\selectfont\bfseries 28/32}\par
+      \small itens com sinalização de alto risco de mistura de autores
+    \column{.5\textwidth}
+      \begin{block}{Leitura adequada}
+        O fluxo foi executado sem erro e produziu registros. O alerta sobre autoria indica onde concentrar inspeção documental.
+      \end{block}
+      \vspace{.2cm}
+      \begin{alertblock}{Alcance da evidência}
+        A nota é exploratória: geração e julgamento usaram o mesmo modelo. O risco sinalizado não confirma erro em cada resposta.
+      \end{alertblock}
+  \end{columns}
+\end{frame}
+
+% 1:20
+\begin{frame}{O que ainda não é possível concluir}
+  \begin{itemize}
+    \item O conjunto de referência validado ainda precisa associar itens respondíveis a documentos e trechos suficientes.
+    \item Não há comparação controlada entre BM25, recuperação vetorial e híbrida; portanto, não há métricas principais de recuperação.
+    \item Não houve avaliação humana independente; a concordância com o juiz automatizado permanece desconhecida.
+    \item A média agregada do piloto não permite inferir desempenho por categoria nem decidir H1, H2 ou H3.
+  \end{itemize}
+  \vspace{.4cm}
+  \begin{block}{Implicação}
+    Os resultados sustentam a viabilidade técnica do fluxo e orientam a preparação do protocolo principal. Não demonstram o desempenho do sistema.
+  \end{block}
+\end{frame}
+
+% 1:00
+\begin{frame}{Próximas etapas do experimento principal}
+  \begin{enumerate}
+    \item Revisar a bateria e validar respondibilidade e evidências de referência.
+    \item Fixar e registrar as condições comparáveis de segmentação, recuperação e geração.
+    \item Executar BM25, busca vetorial e busca híbrida sob as mesmas perguntas e condições.
+    \item Aplicar a rubrica e obter julgamentos humanos independentes em amostra planejada.
+    \item Comparar resultados por dimensão e categoria; examinar divergências e casos críticos.
+  \end{enumerate}
+  \vspace{.35cm}
+  \centering\color{navy}\large A prioridade metodológica é garantir comparabilidade e rastreabilidade entre pergunta, evidência, resposta e julgamento.
+\end{frame}
+
+% 0:50
+\begin{frame}{Contribuição esperada e questões para a banca}
+  \begin{columns}[T,onlytextwidth]
+    \column{.49\textwidth}
+      \begin{block}{Contribuição esperada}
+        Um protocolo que articule medidas de recuperação, avaliação de respostas, verificabilidade de fontes e julgamento humano e automatizado em um caso legislativo brasileiro.
+      \end{block}
+    \column{.47\textwidth}
+      \begin{alertblock}{Pontos para discussão}
+        \begin{itemize}
+          \item A operacionalização das hipóteses permite responder à pergunta?
+          \item O conjunto de referência proposto é suficiente para comparar recuperadores?
+          \item Quais dimensões devem orientar a avaliação humana?
+        \end{itemize}
+      \end{alertblock}
+  \end{columns}
+  \vfill
+  \centering\Large\bfseries Obrigado.\par
+  \vspace{.1cm}\normalsize Fabricio Fernandes Santana
+\end{frame}
+
+% Referências para consulta; não contam no tempo de exposição.
+\begin{frame}{Referências essenciais}
+  \small
+  \begin{thebibliography}{9}
+    \bibitem{lewis} Lewis, P. et al. (2020). Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks.
+    \bibitem{hevner} Hevner, A. R. et al. (2004). Design Science in Information Systems Research.
+    \bibitem{manning} Manning, C. D.; Raghavan, P.; Schütze, H. (2008). Introduction to Information Retrieval.
+    \bibitem{es} Es, S. et al. (2023). RAGAS: Automated Evaluation of Retrieval Augmented Generation.
+    \bibitem{saad} Saad-Falcon, J. et al. (2024). ARES: An Automated Evaluation Framework for Retrieval-Augmented Generation Systems.
+    \bibitem{niu} Niu, J. et al. (2024). RAGTruth: A Hallucination Corpus for Developing Trustworthy Retrieval-Augmented Language Models.
+  \end{thebibliography}
+\end{frame}
+
+\end{document}
